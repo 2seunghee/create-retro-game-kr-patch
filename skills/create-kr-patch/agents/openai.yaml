@@ -1,0 +1,7 @@
+interface:
+  display_name: "Create KR Patch"
+  short_description: "Retro game Korean fan-translation patch workflow."
+  brand_color: "#2563EB"
+  default_prompt: "Use $create-kr-patch to plan a Korean fan-translation patch for a retro game."
+policy:
+  allow_implicit_invocation: true

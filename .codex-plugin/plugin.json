@@ -1,0 +1,43 @@
+{
+  "name": "create-kr-patch",
+  "version": "0.1.0",
+  "description": "Codex skill for end-to-end Korean fan-translation patches for retro games.",
+  "author": {
+    "name": "mcpads",
+    "email": "psinwoo@gmail.com",
+    "url": "https://github.com/mcpads"
+  },
+  "homepage": "https://github.com/2seunghee/create-retro-game-kr-patch",
+  "repository": "https://github.com/2seunghee/create-retro-game-kr-patch",
+  "license": "MIT",
+  "keywords": [
+    "korean",
+    "hangul",
+    "fan-translation",
+    "rom-hacking",
+    "retro-games",
+    "snes",
+    "megadrive",
+    "saturn",
+    "ps1",
+    "dreamcast",
+    "pc-engine",
+    "pc-98",
+    "game-gear"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Create KR Patch",
+    "shortDescription": "Build Korean fan-translation patches for retro games.",
+    "longDescription": "Provides a Codex skill for the full Korean fan-translation patch pipeline: ROM/disc analysis, text-engine reverse engineering, Hangul font and encoding design, PoC, extraction, translation, reinsertion, patch generation, and emulator verification. Methodology only; no copyrighted ROM data or game assets are included.",
+    "developerName": "mcpads",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Write"
+    ],
+    "brandColor": "#2563EB",
+    "defaultPrompt": [
+      "Use $create-kr-patch to plan a retro game Korean patch."
+    ]
+  }
+}

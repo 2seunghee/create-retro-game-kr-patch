@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### Changed
+- Claude Code plugin manifest를 Codex plugin manifest(`.codex-plugin/plugin.json`)로 전환.
+- Codex skill UI metadata(`skills/create-kr-patch/agents/openai.yaml`) 추가.
+- README 설치 및 구조 설명을 Codex 기준으로 갱신.
+
 ## [0.1.0]
 
 ### Added
