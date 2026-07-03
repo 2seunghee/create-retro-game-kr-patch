@@ -1,7 +1,7 @@
 {
   "name": "create-kr-patch",
-  "version": "0.1.0",
-  "description": "Codex skill for end-to-end Korean fan-translation patches for retro games.",
+  "version": "0.5.0",
+  "description": "Codex-packaged Agent Skill for end-to-end Korean fan-translation patches for retro games.",
   "author": {
     "name": "mcpads",
     "email": "psinwoo@gmail.com",
@@ -23,13 +23,14 @@
     "dreamcast",
     "pc-engine",
     "pc-98",
-    "game-gear"
+    "game-gear",
+    "nintendo-ds"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Create KR Patch",
     "shortDescription": "Build Korean fan-translation patches for retro games.",
-    "longDescription": "Provides a Codex skill for the full Korean fan-translation patch pipeline: ROM/disc analysis, text-engine reverse engineering, Hangul font and encoding design, PoC, extraction, translation, reinsertion, patch generation, and emulator verification. Methodology only; no copyrighted ROM data or game assets are included.",
+    "longDescription": "Provides a Codex-packaged Agent Skill for the full Korean fan-translation patch pipeline: ROM/disc analysis, text-engine reverse engineering, Hangul font and encoding design, PoC gates, extraction, translation, reinsertion, patch generation, and emulator verification. Methodology only; no copyrighted ROM data or game assets are included.",
     "developerName": "mcpads",
     "category": "Developer Tools",
     "capabilities": [

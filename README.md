@@ -1,9 +1,9 @@
 # create-kr-patch
 
-레트로 게임의 **한글(Hangul) 팬 번역 패치**를 처음부터 끝까지 만드는 Codex skill.
+레트로 게임의 **한글(Hangul) 팬 번역 패치**를 처음부터 끝까지 만드는 Agent Skill이다.
 ROM/디스크 분석 → 텍스트 엔진 역공학 → 한글 폰트·인코딩 설계 → PoC → 텍스트 추출·번역·재삽입 → 포인터 재배치·ASM 훅 → 빌드·패치 생성 → 에뮬레이터 검증까지의 전 파이프라인을 다룬다.
 
-> A Codex skill for building Korean fan-translation patches for retro games, covering the full pipeline from ROM/disc analysis to emulator verification. Methodology only — **contains no copyrighted ROM data or game assets.**
+> An Agent Skill packaged for Codex for building Korean fan-translation patches for retro games, covering the full pipeline from ROM/disc analysis to emulator verification. Methodology only — **contains no copyrighted ROM data or game assets.**
 
 ## 지원 플랫폼
 
@@ -17,6 +17,7 @@ ROM/디스크 분석 → 텍스트 엔진 역공학 → 한글 폰트·인코딩
 | PC엔진 / CD-ROM² | HuC6280 / HuCard·CD-ROM |
 | PC-98 | 8086/V30 / 플로피 |
 | 게임기어 | Z80A / ROM 카트리지 |
+| 닌텐도 DS | ARM9+ARM7 / ROM 카트리지 (NitroFS) |
 
 목록에 없는 플랫폼도 strategy 축의 조사 순서·검증 원칙을 출발점으로 삼아 새 플랫폼 문서를 작성하며 확장한다.
 
@@ -38,7 +39,7 @@ skills/
       openai.yaml        # Codex skill UI 메타데이터
     references/
       strategy/          # 단계별 공통 전략 12종
-      platforms/         # 플랫폼별 하드웨어·사례 노트 8종
+      platforms/         # 플랫폼별 하드웨어·사례 노트 9종
 ```
 
 `SKILL.md`는 라우터·불변식만 담고, 실제 판단 기준·절차는 `references/` 문서에 있다. Codex는 단계·플랫폼에 따라 필요한 참조문서만 그때그때 읽는다.
@@ -47,11 +48,23 @@ skills/
 
 - **원본 ROM·디스크 이미지·저작 자산은 절대 커밋하지 않는다.** 저장소에는 패치 파일·스크립트·번역 데이터만 둔다. (`.gitignore`로 강제)
 - **라운드트립 검증 우선** — 추출→재조립이 바이트 단위로 원본과 동일함을 증명한 뒤에야 수정에 들어간다.
-- **PoC 통과 전 본 구현 금지** — 한글 1자가 실제 게임 화면에 나오기 전까지 되돌리기 비싼 작업은 시작하지 않는다.
+- **필요한 PoC 게이트 통과 전 본 구현 금지** — 최소 가시성 PoC와 위험 신호가 있는 조건부 PoC를 닫기 전까지 되돌리기 비싼 작업은 시작하지 않는다. 한글 1자 출력만으로 글리프 예산·인코딩 공간·재배치 가능성까지 증명됐다고 보지 않는다.
 
 ## 기여
 
-새 플랫폼 문서나 전략 보강은 PR로 환영한다. 플랫폼 문서는 기존 8종의 9~10절 목차(개요 → 메모리 맵 → 비디오·폰트 → 텍스트 엔진 → 한글 인코딩 → 패치 패턴 → 빌드 → 검증 → 사례)를 따른다.
+새 플랫폼 문서나 전략 보강은 PR로 환영한다. 이 스킬의 기여 철학과 문서 작성 기준은 [CONTRIBUTING.md](CONTRIBUTING.md)를 따른다.
+
+## 버전
+
+현재 **0.5.0**. 전체 변경 이력은 [CHANGELOG](CHANGELOG.md)를 본다.
+
+- **0.5.0** — PoC 방향을 목표 블로커 직면으로 명문화(전 티어 일관)하고, 기여 철학 가이드(`CONTRIBUTING.md`)를 추가. `tips`에 그래픽·폰트 자산 포맷 판별 단서 보강.
+- **0.4.0** — PoC 게이트를 조건부 판정표 중심으로 재정리하고, 글리프 수요/공급 처리를 `font-strategy`의 실제 빌드 게이트로 이동. Agent Skill 명명 정리와 작업 단위 판정성 원칙 추가.
+- **0.3.0** — 닌텐도 DS 플랫폼 문서 추가(mirusu400, PR #1). 복수 렌더 타깃의 폰트 설정 외부화 패턴 보강(`font-strategy` §8).
+- **0.2.0** — 문서 톤 정리(실적 과시·빈권위·사적 게임 일화 제거, 사례성 유지)와 보강(실패 교훈, 글리프 예산 측정 절차, 검증 자동화 현실, 번역 검출 게이트, EDC/ECC 카피 프로텍션 경고).
+- **0.1.0** — 최초 공개.
+
+설치본 업데이트는 Codex 플러그인을 다시 설치하거나 새 thread를 열어 적용한다.
 
 ## 라이선스
 
